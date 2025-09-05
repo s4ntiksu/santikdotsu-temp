@@ -1,11 +1,62 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import "../styles/global.css";
+import { Image } from 'astro:assets';
+import Dingrobese from '../assets/glungus.png';
 ---
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+</head>
+<body class="min-h-screen bg-black">
+  <div class="w-96 rounded-xl border border-gray-600 m-auto my-48 bg-black text-white relative">
+    <Image
+      alt="°"
+      src={Dingrobese}
+      format="jpeg"
+      width={200}
+      height={20}
+      class="w-full h-auto rounded-xl"
+    />
+    <h1 id="animated-text" class="text-shadow-md text-white font-bold text-5xl absolute top-2 left-4 flex flex-col tracking-[0] z-10">Under construction</h1>
+    <div class="absolute bottom-0 p-4 w-full bg-black/80 backdrop-blur-md rounded-b-xl">fudidkdkdkdkd</div>
+  </div>
 
-<Layout>
-	<Welcome />
-</Layout>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const textElement = document.getElementById("animated-text");
+      const text = textElement.textContent;
+      textElement.textContent = "";
+      const words = text.split(" "); // ÃÂ ÃÂ°ÃÂ·ÃÂ±ÃÂ¸ÃÂ²ÃÂ°ÃÂµÃÂ¼ ÃÂ½ÃÂ° Ã‘ÂÃÂ»ÃÂ¾ÃÂ²ÃÂ°
+      words.forEach((word, wordIndex) => {
+        const wordSpan = document.createElement("span");
+        wordSpan.className = "flex"; // ÃÅ¡ÃÂ¾ÃÂ½Ã‘â€šÃÂµÃÂ¹ÃÂ½ÃÂµÃ‘â‚¬ ÃÂ´ÃÂ»Ã‘Â ÃÂ±Ã‘Æ’ÃÂºÃÂ² Ã‘ÂÃÂ»ÃÂ¾ÃÂ²ÃÂ°
+        word.split("").forEach((char, charIndex) => {
+          const span = document.createElement("span");
+          span.textContent = char === " " ? "\u00A0" : char; // ÃÂÃÂµÃ‘â‚¬ÃÂ°ÃÂ·Ã‘â‚¬Ã‘â€¹ÃÂ²ÃÂ½Ã‘â€¹ÃÂ¹ ÃÂ¿Ã‘â‚¬ÃÂ¾ÃÂ±ÃÂµÃÂ»
+          span.className = "opacity-0 animate-[fadeIn_300ms_ease-out_forwards]";
+          span.style.animationDelay = `${(wordIndex * word.length + charIndex) * 100}ms`; // Ãâ€”ÃÂ°ÃÂ´ÃÂµÃ‘â‚¬ÃÂ¶ÃÂºÃÂ° ÃÂ´ÃÂ»Ã‘Â ÃÂ¿ÃÂ¾Ã‘ÂÃÂ»ÃÂµÃÂ´ÃÂ¾ÃÂ²ÃÂ°Ã‘â€šÃÂµÃÂ»Ã‘Å’ÃÂ½ÃÂ¾ÃÂ¹ ÃÂ°ÃÂ½ÃÂ¸ÃÂ¼ÃÂ°Ã‘â€ ÃÂ¸ÃÂ¸
+          wordSpan.appendChild(span);
+        });
+        textElement.appendChild(wordSpan);
+      });
+    });
+  </script>
+</body>
+
+<style>
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+      filter: blur(2px);
+      /* ÃËœÃ‘ÂÃÂ¿Ã‘â‚¬ÃÂ°ÃÂ²ÃÂ»ÃÂµÃÂ½ÃÂ¾: box-shadow ÃÂ½ÃÂµ ÃÂ¼ÃÂ¾ÃÂ¶ÃÂµÃ‘â€š ÃÂ±Ã‘â€¹Ã‘â€šÃ‘Å’ ÃÂ¿Ã‘â‚¬ÃÂ¾Ã‘ÂÃ‘â€šÃÂ¾ "8px #ffffff", ÃÂ´ÃÂ¾ÃÂ±ÃÂ°ÃÂ²ÃÂ»ÃÂµÃÂ½Ã‘â€¹ ÃÂºÃÂ¾Ã‘â‚¬Ã‘â‚¬ÃÂµÃÂºÃ‘â€šÃÂ½Ã‘â€¹ÃÂµ ÃÂ¿ÃÂ°Ã‘â‚¬ÃÂ°ÃÂ¼ÃÂµÃ‘â€šÃ‘â‚¬Ã‘â€¹ */
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0);
+    }
+  }
+</style>
