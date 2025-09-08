@@ -1,40 +1,42 @@
 ---
-import "../styles/global.css";
+import Webring from "../components/webring.astro";
 import { Image } from 'astro:assets';
-import Dingrobese from '../assets/glungus.png';
+import Glungus from '../assets/glungus.png';
+import "../styles/global.css";
 ---
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta charset="UTF-8">
 </head>
-<body class="min-h-screen bg-black">
+<body class="w-full h-full bg-black text-white">
   <div class="w-96 rounded-xl border border-gray-600 m-auto my-48 bg-black text-white relative">
     <Image
       alt="°"
-      src={Dingrobese}
+      src={Glungus}
       format="jpeg"
       width={200}
       height={20}
       class="w-full h-auto rounded-xl"
     />
-    <h1 id="animated-text" class="text-shadow-md text-white font-bold text-5xl absolute top-2 left-4 flex flex-col tracking-[0] z-10">Under construction</h1>
-    <div class="absolute bottom-0 p-4 w-full bg-black/80 backdrop-blur-md rounded-b-xl">fudidkdkdkdkd</div>
+    <h1 id="animated-text" class="text-shadow-md text-white font-bold text-5xl absolute top-2 left-4 flex flex-col tracking-[0] z-4">Under construction</h1>
+    <div class="absolute bottom-0 p-2 text-center w-full bg-black/80 backdrop-blur-md rounded-b-xl">The website will be updated soon, so enjoy it :3</div>
+     <div class="absolute right-0 rotate-12 top-0 text-center p-2 w-36 bg-gradient-to-r from-blue-950 to-blue-500 border-1 border-white rounded-md z-5">Just wait</div>
   </div>
-
+<Webring />
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const textElement = document.getElementById("animated-text");
       const text = textElement.textContent;
       textElement.textContent = "";
-      const words = text.split(" "); // ÃÂ ÃÂ°ÃÂ·ÃÂ±ÃÂ¸ÃÂ²ÃÂ°ÃÂµÃÂ¼ ÃÂ½ÃÂ° Ã‘ÂÃÂ»ÃÂ¾ÃÂ²ÃÂ°
+      const words = text.split(" ");
       words.forEach((word, wordIndex) => {
         const wordSpan = document.createElement("span");
-        wordSpan.className = "flex"; // ÃÅ¡ÃÂ¾ÃÂ½Ã‘â€šÃÂµÃÂ¹ÃÂ½ÃÂµÃ‘â‚¬ ÃÂ´ÃÂ»Ã‘Â ÃÂ±Ã‘Æ’ÃÂºÃÂ² Ã‘ÂÃÂ»ÃÂ¾ÃÂ²ÃÂ°
+        wordSpan.className = "flex";
         word.split("").forEach((char, charIndex) => {
           const span = document.createElement("span");
-          span.textContent = char === " " ? "\u00A0" : char; // ÃÂÃÂµÃ‘â‚¬ÃÂ°ÃÂ·Ã‘â‚¬Ã‘â€¹ÃÂ²ÃÂ½Ã‘â€¹ÃÂ¹ ÃÂ¿Ã‘â‚¬ÃÂ¾ÃÂ±ÃÂµÃÂ»
+          span.textContent = char === " " ? "\u00A0" : char; 
           span.className = "opacity-0 animate-[fadeIn_300ms_ease-out_forwards]";
-          span.style.animationDelay = `${(wordIndex * word.length + charIndex) * 100}ms`; // Ãâ€”ÃÂ°ÃÂ´ÃÂµÃ‘â‚¬ÃÂ¶ÃÂºÃÂ° ÃÂ´ÃÂ»Ã‘Â ÃÂ¿ÃÂ¾Ã‘ÂÃÂ»ÃÂµÃÂ´ÃÂ¾ÃÂ²ÃÂ°Ã‘â€šÃÂµÃÂ»Ã‘Å’ÃÂ½ÃÂ¾ÃÂ¹ ÃÂ°ÃÂ½ÃÂ¸ÃÂ¼ÃÂ°Ã‘â€ ÃÂ¸ÃÂ¸
+          span.style.animationDelay = `${(wordIndex * word.length + charIndex) * 100}ms`; 
           wordSpan.appendChild(span);
         });
         textElement.appendChild(wordSpan);
@@ -49,7 +51,6 @@ import Dingrobese from '../assets/glungus.png';
       opacity: 0;
       transform: scale(0.9);
       filter: blur(2px);
-      /* ÃËœÃ‘ÂÃÂ¿Ã‘â‚¬ÃÂ°ÃÂ²ÃÂ»ÃÂµÃÂ½ÃÂ¾: box-shadow ÃÂ½ÃÂµ ÃÂ¼ÃÂ¾ÃÂ¶ÃÂµÃ‘â€š ÃÂ±Ã‘â€¹Ã‘â€šÃ‘Å’ ÃÂ¿Ã‘â‚¬ÃÂ¾Ã‘ÂÃ‘â€šÃÂ¾ "8px #ffffff", ÃÂ´ÃÂ¾ÃÂ±ÃÂ°ÃÂ²ÃÂ»ÃÂµÃÂ½Ã‘â€¹ ÃÂºÃÂ¾Ã‘â‚¬Ã‘â‚¬ÃÂµÃÂºÃ‘â€šÃÂ½Ã‘â€¹ÃÂµ ÃÂ¿ÃÂ°Ã‘â‚¬ÃÂ°ÃÂ¼ÃÂµÃ‘â€šÃ‘â‚¬Ã‘â€¹ */
       box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
     }
     to {
